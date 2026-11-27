@@ -1,0 +1,91 @@
+export const skillCategories = [
+  {
+    id: 'languages',
+    name: 'Languages',
+    tagline: 'Core programming & type-safe scripting',
+    accent: 'from-blue-500 to-cyan-400',
+    skills: [
+      { name: 'Java', tag: 'OOP & Backend' },
+      { name: 'Python', tag: 'Scripting & Logic' },
+      { name: 'C++', tag: 'Systems & DSA' },
+      { name: 'JavaScript', tag: 'ES6+ & Async' },
+      { name: 'TypeScript', tag: 'Type-Safe Web' },
+    ],
+  },
+  {
+    id: 'frontend',
+    name: 'Frontend',
+    tagline: 'Responsive interfaces & motion',
+    accent: 'from-violet-500 to-blue-500',
+    skills: [
+      { name: 'React', tag: 'Component UI' },
+      { name: 'HTML', tag: 'Semantic Markup' },
+      { name: 'Tailwind CSS', tag: 'Utility Design' },
+    ],
+  },
+  {
+    id: 'backend',
+    name: 'Backend',
+    tagline: 'APIs, auth flows & real-time services',
+    accent: 'from-emerald-400 to-cyan-500',
+    skills: [
+      { name: 'Node.js', tag: 'Runtime' },
+      { name: 'Express.js', tag: 'HTTP & Middleware' },
+      { name: 'Spring Boot', tag: 'Java Services' },
+      { name: 'REST APIs', tag: 'API Design' },
+      { name: 'JWT Authentication', tag: 'Stateless Auth' },
+    ],
+  },
+  {
+    id: 'databases',
+    name: 'Databases',
+    tagline: 'Relational, document & in-memory stores',
+    accent: 'from-amber-400 to-orange-500',
+    skills: [
+      { name: 'MongoDB', tag: 'Document Store' },
+      { name: 'MySQL', tag: 'Relational SQL' },
+      { name: 'Firebase', tag: 'BaaS Platform' },
+      { name: 'Firestore', tag: 'Realtime NoSQL' },
+      { name: 'Redis', tag: 'In-Memory Cache' },
+    ],
+  },
+  {
+    id: 'cloud-devops',
+    name: 'Cloud & DevOps',
+    tagline: 'Containers, orchestration & delivery',
+    accent: 'from-sky-400 to-indigo-500',
+    skills: [
+      { name: 'AWS', tag: 'Cloud Services' },
+      { name: 'Azure', tag: 'Cloud Platform' },
+      { name: 'Docker', tag: 'Containerization' },
+      { name: 'Kubernetes', tag: 'Orchestration' },
+      { name: 'GitHub Actions', tag: 'Automation' },
+      { name: 'Nginx', tag: 'Reverse Proxy' },
+      { name: 'CI/CD', tag: 'Pipelines' },
+    ],
+  },
+  {
+    id: 'mobile',
+    name: 'Mobile',
+    tagline: 'Native Android engineering',
+    accent: 'from-purple-500 to-pink-500',
+    skills: [
+      { name: 'Kotlin', tag: 'Modern Android' },
+      { name: 'Android Development', tag: 'Native SDK' },
+      { name: 'Jetpack Compose', tag: 'Declarative UI' },
+    ],
+  },
+  {
+    id: 'tools',
+    name: 'Tools',
+    tagline: 'Daily engineering workflow',
+    accent: 'from-zinc-300 to-zinc-500',
+    skills: [
+      { name: 'Git', tag: 'Version Control' },
+      { name: 'GitHub', tag: 'Collaboration' },
+      { name: 'Postman', tag: 'API Testing' },
+      { name: 'VS Code', tag: 'Editor' },
+    ],
+  },
+];
+

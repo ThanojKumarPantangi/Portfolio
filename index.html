@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pantangi Thanoj Kumar — Full-Stack &amp; Cloud-Native Software Engineer</title>
+    <meta
+      name="description"
+      content="Portfolio of Pantangi Thanoj Kumar, a Full-Stack & Cloud-Native Software Engineer building scalable web applications, microservices architectures, real-time platforms, and Android applications."
+    />
+    <meta
+      name="keywords"
+      content="Pantangi Thanoj Kumar, Thanoj Kumar, Full-Stack Software Engineer, Cloud-Native, Microservices, React, Node.js, Spring Boot, Kotlin, Android, Portfolio"
+    />
+    <meta name="author" content="Pantangi Thanoj Kumar" />
+    <meta name="theme-color" content="#08090D" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Pantangi Thanoj Kumar — Full-Stack &amp; Cloud-Native Software Engineer" />
+    <meta
+      property="og:description"
+      content="Full-Stack & Cloud-Native Software Engineer building scalable web applications, backend systems, microservices, and Android apps."
+    />
+    <meta property="og:site_name" content="Thanoj Kumar Portfolio" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Pantangi Thanoj Kumar — Full-Stack &amp; Cloud-Native Software Engineer" />
+    <meta
+      name="twitter:description"
+      content="Full-Stack & Cloud-Native Software Engineer building scalable web applications, backend systems, microservices, and Android apps."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('portfolio-theme') || 'system';
+          var isDark =
+            saved === 'dark' ||
+            (saved === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.classList.toggle('dark', isDark);
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#FAFAFA] dark:bg-[#08090D] text-[#09090B] dark:text-[#F5F5F5] antialiased selection:bg-[#3B82F6]/30 overflow-x-hidden transition-colors duration-200">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+
