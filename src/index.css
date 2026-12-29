@@ -8,6 +8,16 @@
 }
 
 @layer base {
+  :root {
+    --hero-bg: #F8F9FC;
+    --hero-wash: radial-gradient(circle at 75% 35%, rgba(79, 70, 229, 0.08), transparent 55%);
+  }
+
+  .dark {
+    --hero-bg: #070811;
+    --hero-wash: radial-gradient(circle at 75% 35%, rgba(109, 40, 217, 0.14), transparent 55%);
+  }
+
   html {
     font-family: var(--font-sans);
   }

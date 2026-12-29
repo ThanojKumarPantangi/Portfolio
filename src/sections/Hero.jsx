@@ -1,29 +1,11 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowDownRight, Mail } from 'lucide-react';
 import { GithubIcon as Github, LinkedinIcon as Linkedin } from '../components/BrandIcons';
-import { personalInfo } from '../data/personalInfo';
-import MagneticButton from '../components/MagneticButton';
-import HeroFallback from '../three/HeroFallback';
+import CloudArchitectureStack from '../components/CloudArchitectureStack';
 import { useReducedMotion } from '../hooks/useReducedMotion';
-import { useScrollProgress } from '../hooks/useScrollProgress';
-
-const HeroScene = lazy(() => import('../three/HeroScene'));
 
 export default function Hero() {
   const reducedMotion = useReducedMotion();
-  const { progress } = useScrollProgress();
-  const [enable3D, setEnable3D] = useState(false);
-
-  useEffect(() => {
-    const check = () => {
-      const isLargeDevice = window.innerWidth >= 1024;
-      setEnable3D(isLargeDevice && !reducedMotion);
-    };
-    check();
-    window.addEventListener('resize', check);
-    return () => window.removeEventListener('resize', check);
-  }, [reducedMotion]);
 
   const scrollTo = (id) => {
     const el = document.getElementById(id);
@@ -33,116 +15,120 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative lg:min-h-[90vh] flex items-center pt-24 pb-10 lg:pb-12 overflow-hidden bg-[#FAFAFA] dark:bg-[#08090D]"
+      style={{ backgroundColor: 'var(--hero-bg)' }}
+      className="relative lg:min-h-[88vh] flex items-center pt-24 pb-14 lg:pt-28 lg:pb-16 overflow-hidden"
     >
-      {/* Subtle ambient gradient lighting */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -top-40 left-1/4 h-[520px] w-[520px] rounded-full bg-[#3B82F6]/12 blur-[140px]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 right-1/6 h-[460px] w-[460px] rounded-full bg-[#8B5CF6]/12 blur-[140px]"
+        style={{ backgroundImage: 'var(--hero-wash)' }}
+        className="pointer-events-none absolute inset-0"
       />
 
-      <div className="relative mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-          {/* Left: Editorial Copy */}
-          <div className="lg:col-span-7 space-y-7">
+      <div className="relative mx-auto max-w-7xl w-full px-5 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-10">
+          <div className="order-1 lg:col-span-7 space-y-5">
             <motion.div
-              initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+              initial={reducedMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.08 }}
+              transition={{ duration: 0.45 }}
             >
-              <p className="font-mono text-sm sm:text-base text-[#2563EB] dark:text-[#3B82F6] mb-3">
-                {personalInfo.hero.greeting}
-              </p>
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl xl:text-[64px] font-bold tracking-tight text-zinc-900 dark:text-[#F5F5F5] leading-[1.06]">
-                {personalInfo.hero.headlineLine1}
-                <br />
-                <span className="bg-gradient-to-r from-[#2563EB] via-[#3B82F6] to-[#7C3AED] dark:from-[#3B82F6] dark:via-[#60A5FA] dark:to-[#8B5CF6] bg-clip-text text-transparent">
-                  {personalInfo.hero.headlineLine2}
+              <p className="text-lg sm:text-xl lg:text-2xl font-semibold tracking-tight text-[#475569] dark:text-[#A5B4C8] mb-3">
+                Hi, I&apos;m{' '}
+                <span className="text-[#0F172A] dark:text-[#F8FAFC]">
+                  Thanoj Kumar Pantangi
                 </span>
+                .
+              </p>
+
+              <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.85rem] xl:text-[3.35rem] font-bold tracking-tight leading-[1.12] text-[#0F172A] dark:text-[#F8FAFC]">
+                Building Digital Experiences.
+                <br />
+                Engineering{' '}
+                <span className="bg-gradient-to-r from-[#4F46E5] to-[#7E22CE] dark:from-[#818CF8] dark:to-[#C084FC] bg-clip-text text-transparent">
+                  Scalable
+                </span>{' '}
+                Systems.
               </h1>
             </motion.div>
 
             <motion.p
-              initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+              initial={reducedMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.16 }}
-              className="max-w-2xl text-base sm:text-lg text-zinc-600 dark:text-[#A1A1AA] leading-relaxed"
+              transition={{ duration: 0.45, delay: 0.08 }}
+              className="max-w-xl text-base sm:text-lg leading-relaxed text-[#475569] dark:text-[#A5B4C8]"
             >
-              {personalInfo.hero.description}
+              Full-Stack &amp; Cloud-Native Software Engineer building resilient web apps, distributed backend systems, and seamless user interfaces.
             </motion.p>
 
-            {/* CTAs */}
             <motion.div
-              initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+              initial={reducedMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, delay: 0.24 }}
-              className="flex flex-wrap items-center gap-4 pt-1"
+              transition={{ duration: 0.45, delay: 0.16 }}
+              className="flex flex-wrap items-center gap-3.5 pt-2"
             >
-              <MagneticButton
+              <motion.button
+                type="button"
                 onClick={() => scrollTo('projects')}
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#3B82F6] to-[#8B5CF6] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(59,130,246,0.28)] hover:opacity-95 transition-opacity cursor-pointer"
+                whileHover={reducedMotion ? undefined : { y: -1 }}
+                whileTap={reducedMotion ? undefined : { scale: 0.98 }}
+                transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#4F46E5] to-[#6D28D9] hover:from-[#4338CA] hover:to-[#5B21B6] dark:from-[#6D28D9] dark:to-[#4F46E5] dark:hover:from-[#7C3AED] dark:hover:to-[#6366F1] px-6 py-3.5 text-sm font-semibold text-white shadow-[0_10px_24px_-10px_rgba(79,70,229,0.35)] dark:shadow-[0_10px_28px_-8px_rgba(109,40,217,0.45)] transition-all duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4F46E5] dark:focus-visible:outline-[#818CF8]"
               >
                 Explore My Work
                 <ArrowDownRight className="w-4 h-4" />
-              </MagneticButton>
+              </motion.button>
 
-              <MagneticButton
+              <motion.button
+                type="button"
                 onClick={() => scrollTo('contact')}
-                className="inline-flex items-center gap-2 rounded-xl bg-white dark:bg-[#151923] border border-zinc-200 dark:border-white/12 hover:border-zinc-300 dark:hover:border-white/25 px-6 py-3.5 text-sm font-semibold text-zinc-900 dark:text-[#F5F5F5] shadow-sm dark:shadow-none transition-colors cursor-pointer"
+                whileHover={reducedMotion ? undefined : { y: -1 }}
+                whileTap={reducedMotion ? undefined : { scale: 0.98 }}
+                transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+                className="inline-flex items-center gap-2 rounded-xl border border-[#CBD5E1] hover:border-[#818CF8] bg-[#FFFFFF] hover:bg-[#F1F5F9] dark:border-[rgba(226,232,240,0.16)] dark:hover:border-[rgba(167,139,250,0.45)] dark:bg-[rgba(255,255,255,0.04)] dark:hover:bg-[rgba(255,255,255,0.08)] backdrop-blur-md px-6 py-3.5 text-sm font-semibold text-[#0F172A] dark:text-[#F1F5F9] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4F46E5] dark:focus-visible:outline-[#818CF8]"
               >
                 Let&apos;s Connect
-              </MagneticButton>
+              </motion.button>
             </motion.div>
 
-            {/* Socials */}
             <motion.div
               initial={reducedMotion ? false : { opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ duration: 0.55, delay: 0.32 }}
-              className="flex items-center gap-3 pt-3"
+              transition={{ duration: 0.45, delay: 0.24 }}
+              className="pt-6 border-t border-[rgba(15,23,42,0.12)] dark:border-[rgba(148,163,184,0.18)] w-fit flex items-center gap-5"
             >
-              <span className="font-mono text-xs text-zinc-500 dark:text-[#A1A1AA] mr-1">Connect</span>
+              <span className="text-xs font-medium tracking-[0.14em] uppercase text-[#64748B] dark:text-[#94A3B8]">
+                Connect
+              </span>
               <a
-                href={personalInfo.github}
+                href="https://github.com/ThanojKumarPantangi"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
-                className="p-2.5 rounded-xl bg-white dark:bg-[#101218] border border-zinc-200 dark:border-white/10 text-zinc-600 dark:text-[#A1A1AA] hover:text-zinc-900 dark:hover:text-[#F5F5F5] hover:border-[#3B82F6]/50 transition-colors"
+                className="rounded-sm text-[#334155] dark:text-[#CBD5E1] hover:text-[#4F46E5] dark:hover:text-[#C4B5FD] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4F46E5] dark:focus-visible:outline-[#818CF8]"
               >
                 <Github className="w-4 h-4" />
               </a>
               <a
-                href={personalInfo.linkedin}
+                href="https://linkedin.com/in/thanojkumarpantangi"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="p-2.5 rounded-xl bg-white dark:bg-[#101218] border border-zinc-200 dark:border-white/10 text-zinc-600 dark:text-[#A1A1AA] hover:text-zinc-900 dark:hover:text-[#F5F5F5] hover:border-[#3B82F6]/50 transition-colors"
+                className="rounded-sm text-[#334155] dark:text-[#CBD5E1] hover:text-[#4F46E5] dark:hover:text-[#C4B5FD] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4F46E5] dark:focus-visible:outline-[#818CF8]"
               >
                 <Linkedin className="w-4 h-4" />
               </a>
               <a
-                href={`mailto:${personalInfo.email}`}
+                href="mailto:thanojpantangi@gmail.com"
                 aria-label="Email"
-                className="p-2.5 rounded-xl bg-white dark:bg-[#101218] border border-zinc-200 dark:border-white/10 text-zinc-600 dark:text-[#A1A1AA] hover:text-zinc-900 dark:hover:text-[#F5F5F5] hover:border-[#3B82F6]/50 transition-colors"
+                className="rounded-sm text-[#334155] dark:text-[#CBD5E1] hover:text-[#4F46E5] dark:hover:text-[#C4B5FD] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4F46E5] dark:focus-visible:outline-[#818CF8]"
               >
                 <Mail className="w-4 h-4" />
               </a>
             </motion.div>
           </div>
 
-          {/* Right: 3D Scene (Large Devices Only) */}
-          <div className="hidden lg:flex lg:col-span-5 relative items-center justify-center">
-            {enable3D ? (
-              <Suspense fallback={<HeroFallback />}>
-                <HeroScene scrollProgress={progress} />
-              </Suspense>
-            ) : (
-              <HeroFallback />
-            )}
+          <div className="order-2 lg:col-span-5 flex items-center justify-center">
+            <CloudArchitectureStack />
           </div>
         </div>
       </div>
